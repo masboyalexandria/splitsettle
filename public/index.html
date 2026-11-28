@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitSettle — the agent that settles group expenses</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div>
+    <h1>SplitSettle</h1>
+    <p class="tag">An AI agent that settles group expenses from plain language — no spreadsheets, no chasing.</p>
+  </div>
+  <div class="header-actions">
+    <button id="demoBtn" class="btn secondary">Load demo trip</button>
+    <button id="resetBtn" class="btn ghost">Reset</button>
+  </div>
+</header>
+
+<main>
+  <section class="panel chat">
+    <h2>Talk to the agent</h2>
+    <div id="log" class="log" aria-live="polite"></div>
+    <form id="form">
+      <input id="input" type="text" autocomplete="off"
+        placeholder="e.g. Alice paid $120 for dinner, split between Alice, Bob, Carol and Dave">
+      <button type="submit" class="btn primary">Send</button>
+    </form>
+    <div class="examples">
+      <span>Try:</span>
+      <button data-msg="Alice paid $120 for dinner, split between Alice, Bob, Carol and Dave">dinner $120</button>
+      <button data-msg="Bob paid $45 for taxi, split with Alice and Carol">taxi $45</button>
+      <button data-msg="Carol paid $60 for groceries, split between Alice, Bob, Carol and Dave">groceries $60</button>
+      <button data-msg="Alice paid $100 for groceries, Bob owes $60, Carol owes $40">unequal shares</button>
+      <button data-msg="Dave paid $-20 for nothing">invalid: −$20</button>
+    </div>
+  </section>
+
+  <section class="panel side">
+    <h2>Balances <span id="totalSpent" class="muted"></span></h2>
+    <ul id="balances" class="balances"></ul>
+
+    <h2>Settlement plan <span class="muted">— fewest transfers</span></h2>
+    <ul id="plan" class="plan"></ul>
+
+    <h2>Expenses</h2>
+    <ul id="expenses" class="expenses"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>SplitSettle runs entirely on your machine — Node.js, zero dependencies, no accounts, no data leaves the browser.
+  Built for SLAY HACKS 2026. <a href="https://github.com/masboyalexandria/splitsettle">Source on GitHub</a>.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+
+> splitsettle@1.0.0 test
+> node --test test/parse.test.js test/settle.test.js test/agent.test.js
+
+✔ agent runs the full demo: 3 expenses, 2-transfer plan (67.451326ms)
+✔ agent trace shows the five reasoning steps in order (1.110967ms)
+✔ agent refuses a negative amount and records nothing (1.272749ms)
+✔ agent refuses a one-person split (0.869374ms)
+✔ agent refuses an unparseable message and records nothing (0.378548ms)
+✔ marking every settlement paid leaves all balances at zero (1.407151ms)
+✔ marking an unknown settlement fails cleanly (3.861292ms)
+✔ reset clears the ledger (0.761702ms)
+✔ parses a full split-between sentence (3.604667ms)
+✔ parses 'split with' and 'covered' (0.712389ms)
+✔ parses 'split N ways: ...' (0.308673ms)
+✔ parses explicit shares (5.009615ms)
+✔ refuses a negative amount (0.476544ms)
+✔ refuses a zero amount (0.203946ms)
+✔ refuses when no payer can be found (0.166009ms)
+✔ refuses when shares exceed the amount paid (0.207752ms)
+✔ refuses an empty message (0.143415ms)
+✔ demo scenario balances are exact (3.842885ms)
+✔ balances always sum to zero (0.911277ms)
+✔ settlement plan is minimal: 2 transfers for the demo (3.586229ms)
+✔ plan settles everyone to zero (0.556334ms)
+✔ equal split handles leftover cents without losing money (1.276424ms)
+✔ explicit shares: payer covers the remainder (0.256144ms)
+✔ empty expense list settles to nothing (0.28661ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 588.985754

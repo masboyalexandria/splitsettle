@@ -1,0 +1,1 @@
+{"description":"SplitSettle — an AI agent that settles group expenses from plain language, using the fewest transfers possible.","engines":{"node":">=18"},"license":"MIT","main":"server.js","name":"splitsettle","scripts":{"demo":"node cli.js","start":"node server.js","test":"node --test test/parse.test.js test/settle.test.js test/agent.test.js"},"version":"1.0.0"}

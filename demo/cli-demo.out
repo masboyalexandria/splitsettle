@@ -1,0 +1,47 @@
+SplitSettle — AI agent that settles group expenses from plain language
+========================================================================
+
+> Alice paid $120 for dinner, split between Alice, Bob, Carol and Dave
+  [UNDERSTAND] Parsed: Alice paid $120.00 for "dinner", split between Alice, Bob, Carol, Dave
+  [VALIDATE] New to the group: Alice, Bob, Carol, Dave — added automatically.
+  [VALIDATE] Checks passed: $120.00 > 0, 4 people, payer in split.
+  [PLAN] Recomputed balances. Minimal settlement plan: 3 transfer(s).
+  [ACT] Recorded EXP-001: Alice $120.00 for "dinner". Plan: Bob → Alice $30.00; Carol → Alice $30.00; Dave → Alice $30.00.
+  [VERIFY] Books balance: all balances sum to $0.00 across 4 open balance(s).
+
+> Bob paid $45 for taxi, split with Alice and Carol
+  [UNDERSTAND] Parsed: Bob paid $45.00 for "taxi", split between Alice, Carol
+  [VALIDATE] Payer Bob wasn't named in the split list — included them (they shared the cost).
+  [VALIDATE] Checks passed: $45.00 > 0, 3 people, payer in split.
+  [PLAN] Recomputed balances. Minimal settlement plan: 2 transfer(s).
+  [ACT] Recorded EXP-002: Bob $45.00 for "taxi". Plan: Carol → Alice $45.00; Dave → Alice $30.00.
+  [VERIFY] Books balance: all balances sum to $0.00 across 3 open balance(s).
+
+> Carol paid $60 for groceries, split between Alice, Bob, Carol and Dave
+  [UNDERSTAND] Parsed: Carol paid $60.00 for "groceries", split between Alice, Bob, Carol, Dave
+  [VALIDATE] Checks passed: $60.00 > 0, 4 people, payer in split.
+  [PLAN] Recomputed balances. Minimal settlement plan: 2 transfer(s).
+  [ACT] Recorded EXP-003: Carol $60.00 for "groceries". Plan: Dave → Alice $45.00; Bob → Alice $15.00.
+  [VERIFY] Books balance: all balances sum to $0.00 across 3 open balance(s).
+
+> Dave paid $-20 for nothing
+  [UNDERSTAND] Could not parse that: Amount can't be negative — expenses are money paid out, not taken back.
+  [VALIDATE] Refused — no expense recorded. Asking the user to rephrase.
+  => REFUSED: Amount can't be negative — expenses are money paid out, not taken back.
+
+------------------------------------------------------------------------
+BALANCES (positive = is owed money)
+  Alice   +$60.00
+  Bob     $-15.00
+  Dave    $-45.00
+
+MINIMAL SETTLEMENT PLAN
+  STL-001: Dave -> Alice  $45.00  [pending]
+  STL-002: Bob -> Alice  $15.00  [pending]
+
+------------------------------------------------------------------------
+SETTLING — marking every transfer paid:
+  STL-001 Dave -> Alice $45.00  receipt RCPT-001-MX0LTBFP
+  STL-002 Bob -> Alice $15.00  receipt RCPT-002-MX0LTBFQ
+
+ALL SETTLED — every balance is $0.00. Total spent on the trip: $225.00
