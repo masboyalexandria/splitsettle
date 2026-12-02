@@ -2,7 +2,23 @@
 
 **Built for [SLAY HACKS 2026](https://slayy-hacks.devpost.com/)** (Devpost, global online AI hackathon).
 
+🎬 **[Demo video](https://www.youtube.com/watch?v=MuoOrf79TEk)** · 🏆 **[Devpost submission](https://devpost.com/software/splitsettle-the-agent-that-settles-group-expenses)** · ⚡ **[Run it in 30 seconds](#try-it-in-30-seconds-for-judges)**
+
 SplitSettle is a small AI agent that settles group expenses from plain language. You type what happened — *"Alice paid $120 for dinner, split between Alice, Bob, Carol and Dave"* — and the agent understands it, checks it, works out who owes whom, and produces the **fewest transfers possible** to settle everybody to zero. No spreadsheets, no chasing friends for money.
+
+![SplitSettle demo: expenses in plain language, balances and the minimal settlement plan](demo/shot-02-demo.png)
+
+## Try it in 30 seconds (for judges)
+
+Requires Node.js 18+ — **zero dependencies, nothing to install**.
+
+```bash
+node server.js     # web UI at http://localhost:4173
+```
+
+Open the UI and click **"Load demo trip"**. Three expenses totalling $225.00 (dinner $120, taxi $45, groceries $60) produce balances Alice +$60.00, Bob −$15.00, Dave −$45.00, Carol $0.00 — and a minimal plan of just **2 transfers** (Dave → Alice $45.00, Bob → Alice $15.00). Mark both paid and every balance lands at exactly $0.00, with a receipt for each settlement.
+
+Prefer the terminal? `node cli.js` runs the same scenario as a scripted demo, and `npm test` runs the full test suite (24 tests, all passing).
 
 ## The problem
 
